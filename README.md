@@ -8,7 +8,7 @@ Dreizehntes Stück der Reihe **Matroide und Submodularität** (Bereich Kombinato
 
 ## Warum dieses Problem
 
-Wer Angebote erst nach und nach sieht, kennt das Optimum nicht, wenn er entscheiden muss. Offen ist, wie viel ein einfaches Verfahren von Greedys Optimum retten kann, wovon das abhängt (Nutzen, Reihenfolge, Rang, Struktur der Nebenbedingung) und wann das **Zusehen** mehr kostet, als es bringt.
+Wer Angebote erst nach und nach sieht, kennt das Optimum nicht, wenn er entscheiden muss. Die Demo misst, wie viel drei einfache Regeln von Greedys Optimum retten, wovon das abhängt (Nutzen, Reihenfolge, Rang, Struktur der Nebenbedingung) und wann das **Zusehen** mehr kostet, als es bringt.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -17,7 +17,7 @@ Wer Angebote erst nach und nach sieht, kennt das Optimum nicht, wenn er entschei
 - **Die allgemeine Regel ist nicht die beste Spezialregel:** Bei 6 Farben zu je 10 Angeboten schlägt die klassische 1/e-Regel je Farbe die Matroid-Regel (0,645 gegen 0,594); bei Klassen der Größe 2 ist sie gleich „erst kommt, erst bekommt“ (Experiment 5).
 - **Das beste f hängt von k ab.** 1/e ist bei Kardinalität 1 die richtige Zahl für die Wahrscheinlichkeit, das **beste** Angebot zu wählen; für den erwarteten **Gewichtsanteil** ist bei gleichverteilten Nutzen ein kleineres f besser (bestes f des Gitters 0,1 bis 0,7: 0,1 bei k = 1, 0,3 bei k = 10 und 20; Experiment 1).
 - **Bei Kardinalität 1 und bei Farben mit Kapazität 1 sind feste und wachsende Stichprobe gleich** (gemessen und getestet). Grund: Wäre vor einem Angebot e ein schwereres Angebot derselben Farbe nach der Stichprobe gekommen, hätte die feste Regel dieses schon angenommen und die Farbe wäre belegt; so entscheiden beide Regeln gleich.
-- **Die Vermutung „konstanter Faktor für alle Matroide“ ist offen;** die Messung widerlegt sie nicht (der Anteil fällt von Rang 4 bis 15 nicht), beweist sie aber auch nicht. Konkrete Faktoren der Literatur sind **nicht** belegt und deshalb in der Demo nicht genannt.
+- **Die Vermutung „konstanter Faktor für alle Matroide“ ist laut einer Vorabveröffentlichung bewiesen:** arXiv 2611.08869 (November 2026, **nicht begutachtet**) berichtet einen Algorithmus, der jedes Element des Offline-Optimums mit Wahrscheinlichkeit 1/e annimmt (zufällige Reihenfolge, Zahl der Angebote vorab bekannt). Er ist keine der drei Regeln dieser Demo, und die Messungen hier prüfen den Beweis nicht. Der Anteil der wachsenden Stichprobe im Wald verläuft nicht in eine Richtung mit dem Rang: bei verdoppelnden Nutzen 0,544 / 0,500 / 0,527 / 0,554 (Rang 4 / 7 / 11 / 15), also erst abwärts, dann aufwärts.
 - **Die Regeln „feste“ und „wachsende Stichprobe“ sind Bezeichnungen dieser Demo,** keine zitierten Algorithmen.
 - **Port 9353;** Repo `matroid-sekretaer-demo`, Präfix `msk_`; nur Streamlit, Plotly und fpdf2 zur Laufzeit (reine Python-Ganzzahlen, kein numpy). Die Zahlen der App weichen von den Messungen der Planung leicht ab (ganze Nutzen, andere Instanzen und Seeds).
 
@@ -59,11 +59,18 @@ Alle Zahlen stehen in `tests/test_claims.py` und werden dort mit den Funktionen 
 - **Zufällige Reihenfolge.** Das Sekretärmodell setzt sie voraus; absteigend und aufsteigend zeigen, was passiert, wenn sie verletzt ist.
 - **Gleichstände spannen nichts auf.** Das ist eine Setzung der Demo (bei gleichen Nutzen sind alle Regeln optimal, wenn genug Angebote nach der Stichprobe bleiben); die Literatur kann es anders regeln.
 - **Die Nutzen kommender Angebote sind unbekannt, die Verteilungen auch.** Das Prophet-Modell (Verteilungen bekannt) ist nicht gebaut.
-- **Die Regeln sind Bezeichnungen dieser Demo,** keine zitierten Algorithmen; ob sie mit Verfahren der Literatur übereinstimmen, ist nicht geprüft.
-- **Nur Kardinalität, Farben und Wald gemessen.** Laminare und Transversal-Matroide fehlen (für sie sind in der Literatur konstante Faktoren bekannt); für allgemeine Matroide ist die Vermutung eines konstanten Faktors offen, kleine Instanzen beweisen dazu nichts.
+- **Die Regeln sind Bezeichnungen dieser Demo,** keine zitierten Algorithmen. Die Demo nennt für sie keine Garantie über alle Matroide; bei Kardinalität 1 ist die wachsende Stichprobe die klassische Regel.
+- **Nur Kardinalität, Farben und Wald gemessen.** Laminare und Transversal-Matroide fehlen (für sie sind in der Literatur konstante Faktoren bekannt); über allgemeine Matroide sagen die kleinen Instanzen hier nichts.
 - **Nutzen aus Verteilungen, nicht von einem Gegner.** Die Zahlen gelten für die gezogenen Instanzen und Seeds (Median über die Instanzen), nicht für den schlechtesten Fall; kein gegnerischer Nutzenentwurf gegen die Regel.
 - **Zeit wird nie gemessen.**
-- **Quellen nur als Auszüge** (arXiv 2103.04205 zur Äquivalenz mit Contention Resolution, arXiv 2111.04114 zu formalen Schranken; Websuche): konkrete Faktoren und Autoren sind nicht genannt, Primärtexte nicht eingesehen. Die Formel der klassischen Erfolgswahrscheinlichkeit ist bekannt und hier durch Aufzählung geprüft.
+- **Die Formel der klassischen Erfolgswahrscheinlichkeit** ist bekannt und hier durch Aufzählung geprüft.
+
+## Literatur
+
+- Abdi, Banihashem, Hajiaghayi, Huang, Mittal, Singla: *As Easy as Rank One: Optimal Algorithms for Matroid Secretary and Single-Sample Matroid Prophet*, [arXiv 2611.08869](https://arxiv.org/abs/2611.08869), November 2026. Vorabveröffentlichung, **nicht begutachtet**; führt nach eigener Angabe drei Vorarbeiten zusammen (arXiv 2609.14555, 2609.19118, 2609.30421; diese nicht gelesen). Berichtet werden die starke Vermutung (Faktor e, auch für Rang 1 nicht verbesserbar) und ein einfacheres Verfahren, das jedes Element des Offline-Optimums mit Wahrscheinlichkeit mindestens 1/4 annimmt. Gelesen: Einleitung, Abschnitt 2 und Anhang A; die Beweise sind hier nicht nachgeprüft.
+- Dieselbe Arbeit, Einleitung: Die beste allgemeine Garantie davor war O(log log r) beim Rang r (Lachish 2014; Feldman, Svensson, Zenklusen 2015); konstante Faktoren waren für einzelne Klassen bekannt, darunter uniforme, Partitions-, graphische, laminare und Transversal-Matroide.
+- Dughmi: *Matroid Secretary Is Equivalent to Contention Resolution*, [arXiv 2103.04205](https://arxiv.org/abs/2103.04205) (gelesen: Zusammenfassung und Einleitung).
+- Bahrani, Beyhaghi, Singla, Weinberg: *Formal Barriers to Simple Algorithms for the Matroid Secretary Problem*, [arXiv 2111.04114](https://arxiv.org/abs/2111.04114): Eine dort definierte Klasse einfacher Greedy-Verfahren erreicht keinen konstanten Faktor (gelesen: Zusammenfassung und Einleitung).
 
 ## Verifikation
 

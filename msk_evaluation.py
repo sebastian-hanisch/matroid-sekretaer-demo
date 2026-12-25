@@ -274,9 +274,13 @@ def verdict_ex4(rows) -> tuple[str, str]:
     g = [r for r in rows if r["dist"] == "geometrisch"]
     q = [r for r in rows if r["dist"] == "gleich"]
     ranks = " / ".join(str(r["rank"]) for r in g)
+    steps = [(label, a, b) for label, series in (("verdoppelnd", g), ("gleichverteilt", q)) for a, b in zip(series, series[1:])]
+    drops = [f"{label} von Rang {a['rank']} auf {b['rank']}: {anteil(a['wachs'])} auf {anteil(b['wachs'])}" for label, a, b in steps if b["wachs"] < a["wachs"]]
+    verlauf = (f"Zwischen benachbarten Rängen sinkt der Anteil der wachsenden Stichprobe in {len(drops)} von {len(steps)} Schritten ({'; '.join(drops)})."
+               if drops else f"Der Anteil der wachsenden Stichprobe sinkt in keinem der {len(steps)} Schritte zwischen benachbarten Rängen.")
     return "info", (f"Bei verdoppelnden Nutzen und Rang {ranks} liegt die wachsende Stichprobe bei **{' / '.join(anteil(r['wachs']) for r in g)}**, erst kommt, erst bekommt bei **{' / '.join(anteil(r['erst']) for r in g)}**. "
                     f"Bei gleichverteilten Nutzen: wachsend **{' / '.join(anteil(r['wachs']) for r in q)}**, erst **{' / '.join(anteil(r['erst']) for r in q)}**. "
-                    f"Der Anteil der Stichprobenregel fällt in diesem Bereich nicht mit dem Rang; ob ein konstanter Faktor für **alle** Matroide möglich ist, ist offen, und diese kleinen Fälle beweisen dazu nichts.")
+                    f"{verlauf} Über alle Matroide sagen diese kleinen Fälle nichts. Dass ein konstanter Faktor für **alle** Matroide erreichbar ist, berichtet eine Vorabveröffentlichung (arXiv 2611.08869, nicht begutachtet) für einen anderen Algorithmus.")
 
 
 # Experiment 5: Kosten der Stichprobe, allgemeine gegen spezielle Regel

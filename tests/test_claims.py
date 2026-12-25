@@ -72,6 +72,8 @@ def test_experiment_4():
     assert [round(r["wachs"], 3) for r in q] == [0.704, 0.713, 0.748, 0.78] and [round(r["erst"], 3) for r in q] == [0.642, 0.597, 0.562, 0.555]
     for text in ("wachsend **0,544 / 0,500 / 0,527 / 0,554**, erst **0,394 / 0,270 / 0,198 / 0,165**", "wachsend **0,704 / 0,713 / 0,748 / 0,780**, erst **0,642 / 0,597 / 0,562 / 0,555**"):
         assert text in README, text
+    # Der Ergebnistext nennt den Rückgang zwischen Rang 4 und 7, statt „fällt nicht mit dem Rang“ zu behaupten
+    assert "sinkt der Anteil der wachsenden Stichprobe in 1 von 6 Schritten (verdoppelnd von Rang 4 auf 7: 0,544 auf 0,500)" in ev.verdict_ex4(rows)[1]
 
 
 def test_experiment_5():

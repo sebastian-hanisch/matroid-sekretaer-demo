@@ -74,7 +74,10 @@ def test_order_rank_and_cost_verdicts():
 
     rows4 = [{"dist": d, "v": v, "rank": v - 1, "erst": e, "fest": 0.4, "wachs": w, "wachs_min": 0.3} for d, items in (("gleich", ((5, 0.68, 0.73), (8, 0.6, 0.72))), ("geometrisch", ((5, 0.37, 0.52), (8, 0.27, 0.5)))) for v, e, w in items]
     kind, text = ev.verdict_ex4(rows4)
-    assert kind == "info" and "Bei verdoppelnden Nutzen und Rang 4 / 7 liegt die wachsende Stichprobe bei **0,520 / 0,500**, erst kommt, erst bekommt bei **0,370 / 0,270**." in text and "ist offen" in text
+    assert kind == "info" and "Bei verdoppelnden Nutzen und Rang 4 / 7 liegt die wachsende Stichprobe bei **0,520 / 0,500**, erst kommt, erst bekommt bei **0,370 / 0,270**." in text and "in 2 von 2 Schritten" in text and "gleichverteilt von Rang 4 auf 7: 0,730 auf 0,720" in text
+    assert "arXiv 2611.08869, nicht begutachtet" in text and "nicht mit dem Rang" not in text
+    rising = [dict(r, wachs=0.6 if r["rank"] == 7 else 0.5) for r in rows4]
+    assert "sinkt in keinem der 2 Schritte" in ev.verdict_ex4(rising)[1]
     assert ev.verdict_ex4([dict(rows4[0], erst=1.5)] + rows4[1:])[0] == "error" and ev.ex4_table(rows4)[0]["Rang"] == 4
 
     rows5 = [{"case": c, "erst": e, "fest": f_, "wachs": w, "teil": t} for c, e, f_, w, t in (("Freies Matroid (alles darf mit)", 1.0, 0.5, 0.63, None), ("a", 0.7, 0.4, 0.5, None), ("b", 0.7, 0.4, 0.5, 0.7), ("6 Farben zu je 10 Angeboten", 0.55, 0.47, 0.58, 0.65))]
