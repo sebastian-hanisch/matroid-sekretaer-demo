@@ -97,6 +97,19 @@ Dies ist das **dreizehnte Stück** der Reihe „Matroide und Submodularität“ 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/angebote-nacheinander-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Angebote für Leitungen kommen **nacheinander**. Jedes wird **sofort angenommen oder für immer verworfen**, und das Angenommene muss zusammenpassen, zum Beispiel ohne geschlossenen Ring. Verglichen wird mit dem besten Plan, den man hätte, wenn alle Angebote vorher bekannt wären. Die Regel **erst kommt, erst bekommt** nimmt, was noch passt. Die Regeln mit **Stichprobe** sehen die ersten Angebote nur an und nehmen danach ein Angebot, wenn es gegen das Gesehene bestehen kann und zum Angenommenen passt.
+
+Ob sich das Ansehen lohnt, hängt an der Zahl der Angebote, an ihren Unterschieden und an der Reihenfolge. Alle Netze und Werte sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/angebote-nacheinander-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So hängt es zusammen", expanded=True):
     st.markdown(
         """
@@ -285,6 +298,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/angebote-nacheinander-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Angebote mit Nutzen, die in zufälliger Reihenfolge eintreffen, und eine Vorschrift, welche Auswahlen zulässig sind (ein Matroid). Gesucht ist eine Regel, die sofort entscheidet und im Mittel einen möglichst großen Anteil des Nutzens erreicht, den man bei Kenntnis aller Angebote erreichen würde.
+
+| Symbol | Bedeutung |
+|---|---|
+| $E$, $\mathcal I$ | alle Angebote und die zulässigen Auswahlen |
+| $n$, $w(e)$ | Zahl der Angebote und Nutzen des Angebots $e$ |
+| $e_t$, $I_t$ | das $t$-te Angebot und die bis dahin angenommene Auswahl |
+| $f$, $s$, $S$ | Stichprobenanteil, Zahl und Menge der nur angesehenen Angebote |
+| $\operatorname{span}(A)$ | alles, was die Auswahl $A$ aufspannt, also ihren Rang nicht erhöht |
+| $\mathrm{OPT}$ | Nutzen des besten Plans bei Kenntnis aller Angebote |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/angebote-nacheinander-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben** ein Matroid $M = (E, \mathcal I)$ mit Rangfunktion $r$, Nutzen $w : E \to \mathbb{R}_{>0}$ und eine Reihenfolge $e_1, \dots, e_n$ der Elemente (zufällig, gleichverteilt unter allen $n!$ Reihenfolgen). Das Verfahren sieht $e_t$ zur Zeit $t$ mit $w(e_t)$ und entscheidet sofort und endgültig; die angenommene Menge $I_t$ muss in $\mathcal I$ liegen.
